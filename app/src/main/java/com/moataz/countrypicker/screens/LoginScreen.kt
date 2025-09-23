@@ -20,6 +20,7 @@ import com.moataz.countrypicker.composbale.PhoneNumberInputCard
 import com.moataz.countrypicker.composbale.Space
 import com.moataz.countrypicker.composbale.Subtitle
 import com.moataz.countrypicker.composbale.Title
+import com.moataz.countrypicker.data.Country
 import com.moataz.countrypicker.ui.theme.CountryPickerTheme
 import com.moataz.countrypicker.ui.theme.White
 
@@ -46,7 +47,8 @@ fun LoginScreen() {
         Space(30)
         PhoneNumberInputCard(
             phoneNumber = phoneNumber,
-            onPhoneNumberChange = { number -> phoneNumber = number }
+            onPhoneNumberChange = { number -> phoneNumber = number },
+            selectedCountry = Country("United Kingdom", "🇬🇧", "+44")
         )
         Space(12)
         InfoText("We will use this to verify your account")
