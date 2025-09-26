@@ -7,6 +7,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun Space(height: Int) {
-    Spacer(modifier = Modifier.height(height.dp))
+fun Space(
+    height: Int,
+    modifier: Modifier = Modifier,
+) {
+    Spacer(modifier = modifier.height(height.dp))
 }

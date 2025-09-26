@@ -11,7 +11,7 @@ import com.moataz.countrypicker.ui.theme.Black
 @Composable
 fun Subtitle(
     mainText: String,
-    enhacedText: String,
+    enhancedText: String,
     secondaryText: String
 ) {
     Text(
@@ -22,7 +22,7 @@ fun Subtitle(
     )
     Row {
         Text(
-            text = enhacedText,
+            text = enhancedText,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             color = Black

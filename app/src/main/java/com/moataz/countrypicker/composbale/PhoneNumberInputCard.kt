@@ -23,10 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,16 +38,17 @@ import com.moataz.countrypicker.utils.countries
 
 @Composable
 fun PhoneNumberInputCard(
+    modifier: Modifier = Modifier,
     phoneNumber: String,
     onPhoneNumberChange: (String) -> Unit,
-    selectedCountry: Country
+    expanded: Boolean,
+    onDismissRequest: () -> Unit,
+    onExpandRequest: () -> Unit,
+    selectedCountry: Country,
+    onCountryChange: (Country) -> Unit
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    var currentCountry by remember { mutableStateOf(selectedCountry) }
-    var inputPhoneNumber by remember { mutableStateOf("") }
-
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(64.dp),
         shape = RoundedCornerShape(16.dp),
@@ -60,50 +57,47 @@ fun PhoneNumberInputCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Row(
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxSize()
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Row(
-                modifier = Modifier.clickable { expanded = true },
+                modifier = modifier.clickable { onExpandRequest() },
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = currentCountry.flag,
+                    text = selectedCountry.flag,
                     fontSize = 24.sp
                 )
                 Icon(
                     imageVector = Icons.Default.KeyboardArrowDown,
                     contentDescription = "Select country",
-                    modifier = Modifier.size(20.dp),
+                    modifier = modifier.size(20.dp),
                     tint = Gray
                 )
             }
             DropDownMenu(
+                modifier = modifier,
                 expanded = expanded,
-                onDismissRequest = { expanded = false },
+                onDismissRequest = { onDismissRequest() },
                 countries = countries,
-                onCountrySelected = { country ->
-                    currentCountry = country
-                    expanded = false
-                }
+                onCountrySelected = { country -> onCountryChange(country) }
             )
             Text(
-                text = currentCountry.dialCode,
+                text = selectedCountry.dialCode,
                 fontSize = 16.sp,
                 color = Color.Black,
                 fontWeight = FontWeight.Medium
             )
             TextField(
-                value = inputPhoneNumber,
+                value = phoneNumber,
                 onValueChange = { newValue ->
-                    inputPhoneNumber = newValue
                     onPhoneNumberChange(newValue)
                 },
                 placeholder = {
                     Text(
-                        text = phoneNumber,
+                        text = "7xxxxxxxx",
                         style = TextStyle(
                             fontSize = 16.sp,
                             color = Color.Gray
@@ -115,7 +109,7 @@ fun PhoneNumberInputCard(
                     color = Color.Black
                 ),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                modifier = Modifier.weight(1f),
+                modifier = modifier.weight(1f),
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
@@ -129,6 +123,7 @@ fun PhoneNumberInputCard(
 
 @Composable
 fun DropDownMenu(
+    modifier: Modifier = Modifier,
     expanded: Boolean,
     onDismissRequest: () -> Unit,
     countries: List<Country>,
@@ -146,13 +141,13 @@ fun DropDownMenu(
                             text = country.flag,
                             fontSize = 20.sp
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = modifier.width(8.dp))
                         Text(
                             text = country.name,
                             fontSize = 14.sp,
                             color = Color.Black
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = modifier.width(8.dp))
                         Text(
                             text = country.dialCode,
                             fontSize = 14.sp,

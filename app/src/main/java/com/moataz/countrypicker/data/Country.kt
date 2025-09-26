@@ -4,7 +4,7 @@ import androidx.annotation.Keep
 
 @Keep
 data class Country(
-    val name: String,
-    val flag: String,
-    val dialCode: String
+    val name: String = "United Kingdom",
+    val flag: String = "🇬🇧",
+    val dialCode: String = "+44",
 )

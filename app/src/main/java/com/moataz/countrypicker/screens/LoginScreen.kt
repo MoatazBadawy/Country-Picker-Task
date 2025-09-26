@@ -5,14 +5,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.moataz.countrypicker.composbale.AgreementCheckbox
 import com.moataz.countrypicker.composbale.ContinueButton
 import com.moataz.countrypicker.composbale.InfoText
@@ -20,15 +18,18 @@ import com.moataz.countrypicker.composbale.PhoneNumberInputCard
 import com.moataz.countrypicker.composbale.Space
 import com.moataz.countrypicker.composbale.Subtitle
 import com.moataz.countrypicker.composbale.Title
-import com.moataz.countrypicker.data.Country
 import com.moataz.countrypicker.ui.theme.CountryPickerTheme
 import com.moataz.countrypicker.ui.theme.White
+import com.moataz.countrypicker.viewmodel.LoginViewModel
 
 @Composable
-fun LoginScreen() {
-
-    var phoneNumber by remember { mutableStateOf("7xxxxxxxx") }
-    var isAgreed by remember { mutableStateOf(true) }
+fun LoginScreen(
+    viewModel: LoginViewModel = hiltViewModel()
+) {
+    val loginState = viewModel.loginUiState.collectAsState()
+    val phoneNumber = loginState.value.phoneNumber
+    val isAgreed = loginState.value.isAgreedOnTerms
+    val expanded = loginState.value.isExpanded
 
     Column(
         modifier = Modifier
@@ -37,29 +38,33 @@ fun LoginScreen() {
             .background(White),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Title("One last step")
-        Space(18)
+        Title(title = "One last step")
+        Space(height = 18)
         Subtitle(
             mainText = "Please login or signup for a",
-            enhacedText = "free",
+            enhancedText = "free",
             secondaryText = " account to continue",
         )
-        Space(30)
+        Space(height = 30)
         PhoneNumberInputCard(
             phoneNumber = phoneNumber,
-            onPhoneNumberChange = { number -> phoneNumber = number },
-            selectedCountry = Country("United Kingdom", "🇬🇧", "+44")
+            onPhoneNumberChange = viewModel::onPhoneNumberChanged,
+            expanded = expanded,
+            onDismissRequest = viewModel::onDismissRequested,
+            onExpandRequest = viewModel::onExpandRequested,
+            selectedCountry = loginState.value.selectedCountry,
+            onCountryChange = viewModel::onCountryChanged
         )
-        Space(12)
+        Space(height = 12)
         InfoText("We will use this to verify your account")
-        Space(26)
+        Space(height = 26)
         AgreementCheckbox(
             checked = isAgreed,
-            onCheckedChange = { checked -> isAgreed = checked },
+            onCheckedChange = viewModel::onAgreementChecked,
             text = "I agree and comply to the ",
             termes = "community guidelines"
         )
-        Space(26)
+        Space(height = 26)
         ContinueButton(title = "Continue", isAgreed = isAgreed)
     }
 }

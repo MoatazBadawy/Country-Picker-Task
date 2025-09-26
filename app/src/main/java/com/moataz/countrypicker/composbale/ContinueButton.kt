@@ -24,9 +24,10 @@ import com.moataz.countrypicker.ui.theme.White
 
 @Composable
 fun ContinueButton(
+    modifier: Modifier = Modifier,
     title: String,
     isAgreed: Boolean,
-    context: Context = LocalContext.current
+    context: Context = LocalContext.current,
 ) {
     Button(
         onClick = {
@@ -38,7 +39,7 @@ fun ContinueButton(
                 ).show()
             }
         },
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(56.dp),
         shape = RoundedCornerShape(28.dp),
@@ -54,13 +55,13 @@ fun ContinueButton(
             color = White
         )
 
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = modifier.weight(1f))
 
         Icon(
             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
             contentDescription = title,
             tint = White,
-            modifier = Modifier.size(26.dp)
+            modifier = modifier.size(26.dp)
         )
     }
 }

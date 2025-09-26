@@ -8,7 +8,9 @@ import androidx.compose.ui.unit.sp
 import com.moataz.countrypicker.ui.theme.Black
 
 @Composable
-fun Title(title: String) {
+fun Title(
+    title: String
+) {
     Text(
         text = title,
         fontSize = 28.sp,

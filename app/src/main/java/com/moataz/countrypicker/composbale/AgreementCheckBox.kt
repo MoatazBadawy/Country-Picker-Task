@@ -1,6 +1,5 @@
 package com.moataz.countrypicker.composbale
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Checkbox
@@ -16,9 +15,9 @@ import com.moataz.countrypicker.ui.theme.BlueSky
 
 @Composable
 fun AgreementCheckbox(
+    modifier: Modifier = Modifier,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
     text: String,
     termes: String,
 ) {

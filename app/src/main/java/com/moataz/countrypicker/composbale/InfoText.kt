@@ -8,11 +8,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun InfoText(text: String) {
+fun InfoText(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
     Text(
         text = text,
         fontSize = 12.sp,
         color = Color.Gray,
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     )
 }
